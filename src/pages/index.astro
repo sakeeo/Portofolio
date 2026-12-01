@@ -4,7 +4,6 @@ import {
   profile,
   stats,
   featuredProjects,
-  otherProjects,
   websites,
   experience,
   skills,
@@ -93,18 +92,6 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
             </article>
           ))}
         </div>
-
-        <h3 class="sub">Other projects</h3>
-        <ul class="list">
-          {otherProjects.map((o) => (
-            <li>
-              <a href={o.demo ?? o.href} {...ext}>
-                <strong>{o.name}</strong>
-                <span>{o.description}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
 

@@ -121,25 +121,6 @@ export const featuredProjects: Project[] = [
   },
 ];
 
-export const otherProjects = [
-  {
-    name: 'mobil-scraper',
-    description: 'Node.js scraper that collects vehicle brands, models and specifications and exports them as JSON.',
-    href: 'https://github.com/sakeeo/mobil-scraper',
-  },
-  {
-    name: 'Financial Dashboard',
-    description: 'Financial dashboard web app for calculating and reviewing pricing and costs.',
-    href: 'https://github.com/sakeeo/booking-calculator',
-    demo: 'https://booking-calculator.vercel.app',
-  },
-  {
-    name: 'ai-mastery-hub',
-    description: 'Skill for building web pages that do not read as machine-generated.',
-    href: 'https://github.com/sakeeo/ai-mastery-hub',
-  },
-];
-
 // Live websites from client and employer work. Descriptions are the site's own industry, not a claim of scope.
 export const websites = [
   { name: 'Codexa Digital', href: 'https://www.codexadigital.id/', description: 'Data, AI & business systems consulting — Indonesia' },
