@@ -12,6 +12,7 @@ import {
 
 const year = new Date().getFullYear();
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const img = (file: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/projects/${file}`;
 ---
 <Base>
   <nav class="nav" aria-label="Primary">
@@ -78,6 +79,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
         <div class="grid">
           {featuredProjects.map((p) => (
             <article class="card">
+              <img class="shot" src={img(p.image)} alt={p.imageAlt} width="1200" height="750" loading="lazy" decoding="async" />
               <span class="kind">{p.kind}</span>
               <h3>{p.name}</h3>
               <p><span class="label">Problem — </span>{p.problem}</p>
@@ -104,6 +106,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
           {websites.map((w) => (
             <li>
               <a href={w.href} {...ext}>
+                <img class="shot" src={img(w.image)} alt={`${w.name} website homepage`} width="1200" height="750" loading="lazy" decoding="async" />
                 <strong>{w.name}</strong>
                 <span>{w.description}</span><br />
                 <small>{new URL(w.href).hostname.replace(/^www\./, '')} ↗</small>

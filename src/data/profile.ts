@@ -35,6 +35,8 @@ export type Project = {
   solution: string;
   highlights: string[];
   stack: string[];
+  image: string; // public/images/projects/<file>, 1200x750 WebP
+  imageAlt: string;
   repo?: string;
   demo?: string;
   extra?: { label: string; href: string };
@@ -54,6 +56,8 @@ export const featuredProjects: Project[] = [
       'AI agents that act only with human approval',
     ],
     stack: ['Python', 'FastAPI', 'Next.js', 'PostgreSQL'],
+    image: 'nawa-ai.webp',
+    imageAlt: 'NAWA.AI assistant answering a question about company SOPs with numbered source citations',
     repo: 'https://github.com/sakeeo/nawa.ai',
   },
   {
@@ -69,6 +73,8 @@ export const featuredProjects: Project[] = [
       'Published to npm with provenance as @muhammadlim/vibeguard',
     ],
     stack: ['TypeScript', 'Next.js', 'SQLite'],
+    image: 'vibeguard.webp',
+    imageAlt: 'VibeGuard landing page with an example report graded D and critical findings',
     repo: 'https://github.com/sakeeo/vibeguard',
     demo: 'https://sakeeo.github.io/vibeguard/',
     extra: { label: 'npm', href: 'https://www.npmjs.com/package/@muhammadlim/vibeguard' },
@@ -86,6 +92,8 @@ export const featuredProjects: Project[] = [
       'Hardened security: Argon2, mandatory TOTP, CSP, audit log',
     ],
     stack: ['TypeScript', 'SQLite FTS5', 'Claude / OpenAI-compatible APIs'],
+    image: 'autobot.webp',
+    imageAlt: 'AutoBot admin dashboard for the WhatsApp assistant',
     repo: 'https://github.com/sakeeo/AutoBot',
   },
   {
@@ -101,6 +109,8 @@ export const featuredProjects: Project[] = [
       'Vitest unit/integration and Playwright end-to-end tests; Docker Compose deployment runbook',
     ],
     stack: ['TypeScript', 'Next.js', 'PostgreSQL', 'Prisma', 'Redis', 'Docker'],
+    image: 'kerabat-crm.webp',
+    imageAlt: 'Kerabat CRM deals pipeline in Kanban view with demo data',
     repo: 'https://github.com/sakeeo/AI-Powered-CRM',
   },
   {
@@ -116,6 +126,8 @@ export const featuredProjects: Project[] = [
       'AI SEO analyst agent design (PRD & prompts) for monthly client reports',
     ],
     stack: ['TypeScript', 'Node.js', 'Next.js', 'Python'],
+    image: 'seo-suite.webp',
+    imageAlt: 'SEO on-page analyzer results with section scores and pass/issue rules',
     repo: 'https://github.com/sakeeo/api-seo-on-page',
     extra: { label: 'More repos', href: 'https://github.com/sakeeo?tab=repositories&q=seo' },
   },
@@ -123,11 +135,11 @@ export const featuredProjects: Project[] = [
 
 // Live websites from client and employer work. Descriptions are the site's own industry, not a claim of scope.
 export const websites = [
-  { name: 'Codexa Digital', href: 'https://www.codexadigital.id/', description: 'Data, AI & business systems consulting — Indonesia' },
-  { name: 'NakedPress Australia', href: 'https://nakedpress.com.au/', description: 'Aromatherapy & essential oils e-commerce — Australia' },
-  { name: 'Mitrais', href: 'https://www.mitrais.com/', description: 'Software development & IT services company' },
-  { name: 'Bali Pro Solusi', href: 'https://baliprosolusi.com/', description: 'Business setup, accounting & immigration services — Bali' },
-  { name: 'DADA by mannaQueen', href: 'https://dada.co.id/', description: 'Brand website — Indonesia' },
+  { name: 'Codexa Digital', href: 'https://www.codexadigital.id/', image: 'codexa.webp', description: 'Data, AI & business systems consulting — Indonesia' },
+  { name: 'NakedPress Australia', href: 'https://nakedpress.com.au/', image: 'nakedpress.webp', description: 'Aromatherapy & essential oils e-commerce — Australia' },
+  { name: 'Mitrais', href: 'https://www.mitrais.com/', image: 'mitrais.webp', description: 'Software development & IT services company' },
+  { name: 'Bali Pro Solusi', href: 'https://baliprosolusi.com/', image: 'baliprosolusi.webp', description: 'Business setup, accounting & immigration services — Bali' },
+  { name: 'DADA by mannaQueen', href: 'https://dada.co.id/', image: 'dada.webp', description: 'Brand website — Indonesia' },
 ];
 
 export const experience = [
