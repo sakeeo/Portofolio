@@ -1,0 +1,219 @@
+// Single source of truth for the portfolio content.
+// Edit this file to update the site; layout lives in src/pages and src/layouts.
+// Keep every claim factual (from the CV or the public repos). Do not add a phone number here: the site is public.
+
+export const profile = {
+  name: 'Muhammad Salim',
+  title: 'Full-Stack Software Engineer & AI Engineer',
+  tagline:
+    '10+ years building enterprise web applications. Now focused on self-hosted, privacy-first AI systems — plus technical SEO and web security.',
+  location: 'Bali, Indonesia',
+  availability: 'Open to Remote, Hybrid & On-site',
+  email: 'ig.muhammadlim@gmail.com',
+  links: {
+    github: 'https://github.com/sakeeo',
+    linkedin: 'https://www.linkedin.com/in/muhammad-salim-090556215/',
+  },
+  summary: [
+    'Full-Stack Software Engineer with 10+ years of experience building enterprise web applications with PHP (Laravel, CodeIgniter), Python, Node.js/TypeScript, React and Next.js.',
+    'I build production-minded AI systems — LLM integration, RAG with citations, guarded text-to-SQL and WhatsApp chatbots — with self-hosted and privacy-first designs.',
+    'I also bring technical SEO (Core Web Vitals, site architecture) and web security expertise, including training 60 military personnel to a 93% Junior Pentester certification pass rate.',
+  ],
+};
+
+export const stats = [
+  { value: '10+', label: 'years building web applications' },
+  { value: '60', label: 'security trainees at BAIS TNI' },
+  { value: '93%', label: 'Junior Pentester pass rate' },
+  { value: '23', label: 'security rules shipped in VibeGuard' },
+];
+
+export type Project = {
+  name: string;
+  kind: string;
+  problem: string;
+  solution: string;
+  highlights: string[];
+  stack: string[];
+  repo?: string;
+  demo?: string;
+  extra?: { label: string; href: string };
+};
+
+export const featuredProjects: Project[] = [
+  {
+    name: 'NAWA.AI',
+    kind: 'Enterprise AI platform',
+    problem:
+      'Companies want AI answers over their own documents and databases, but cannot send sensitive data to a public cloud.',
+    solution:
+      'A self-hosted intelligence platform that runs fully offline with local models.',
+    highlights: [
+      'Document Q&A with hybrid retrieval and citations',
+      'Natural-language business analytics via guarded, read-only text-to-SQL',
+      'AI agents that act only with human approval',
+    ],
+    stack: ['Python', 'FastAPI', 'Next.js', 'PostgreSQL'],
+    repo: 'https://github.com/sakeeo/nawa.ai',
+  },
+  {
+    name: 'VibeGuard',
+    kind: 'Security scanner · published on npm',
+    problem:
+      'AI-built ("vibe-coded") apps often ship exposed Supabase/Firebase data, leaked secrets and unsigned payment webhooks.',
+    solution:
+      'A local security scanner that grades an app A–F and explains each finding.',
+    highlights: [
+      '23 detection rules: exposed data, leaked secrets, insecure headers, payment webhooks',
+      'CLI, local dashboard, SARIF output and an MCP server',
+      'Published to npm with provenance as @muhammadlim/vibeguard',
+    ],
+    stack: ['TypeScript', 'Next.js', 'SQLite'],
+    repo: 'https://github.com/sakeeo/vibeguard',
+    demo: 'https://sakeeo.github.io/vibeguard/',
+    extra: { label: 'npm', href: 'https://www.npmjs.com/package/@muhammadlim/vibeguard' },
+  },
+  {
+    name: 'AutoBot',
+    kind: 'WhatsApp AI assistant',
+    problem:
+      'Small businesses answer the same WhatsApp questions all day, and generic chatbots make things up.',
+    solution:
+      'An auto-reply assistant grounded in the business’s own documents and Google Sheets.',
+    highlights: [
+      'Relevance gate and human handoff when the bot is unsure',
+      'Admin panel for knowledge and conversations',
+      'Hardened security: Argon2, mandatory TOTP, CSP, audit log',
+    ],
+    stack: ['TypeScript', 'SQLite FTS5', 'Claude / OpenAI-compatible APIs'],
+    repo: 'https://github.com/sakeeo/AutoBot',
+  },
+  {
+    name: 'Kerabat CRM',
+    kind: 'Multi-tenant SaaS',
+    problem:
+      'Sales teams lose leads across spreadsheets and chat apps, with no single view of the customer.',
+    solution:
+      'A multi-tenant, SaaS-ready CRM covering lead acquisition, sales conversion and customer retention.',
+    highlights: [
+      'Tenant-scoped database conventions on a modular-monolith Next.js codebase',
+      'BullMQ worker for email and task reminders; MinIO object storage',
+      'Vitest unit/integration and Playwright end-to-end tests; Docker Compose deployment runbook',
+    ],
+    stack: ['TypeScript', 'Next.js', 'PostgreSQL', 'Prisma', 'Redis', 'Docker'],
+    repo: 'https://github.com/sakeeo/AI-Powered-CRM',
+  },
+  {
+    name: 'SEO Suite',
+    kind: 'Technical SEO tooling',
+    problem:
+      'SEO audits and Search Console reporting are slow, manual and hard to repeat across clients.',
+    solution:
+      'A set of tools that audit pages and turn Search Console data into action lists.',
+    highlights: [
+      'On-page analyzer API scoring a URL against 200+ rules, with a Next.js score-card UI',
+      'Python toolkit: high-potential queries, low-CTR pages, keyword roadmaps, change detection',
+      'AI SEO analyst agent design (PRD & prompts) for monthly client reports',
+    ],
+    stack: ['TypeScript', 'Node.js', 'Next.js', 'Python'],
+    repo: 'https://github.com/sakeeo/api-seo-on-page',
+    extra: { label: 'More repos', href: 'https://github.com/sakeeo?tab=repositories&q=seo' },
+  },
+];
+
+export const otherProjects = [
+  {
+    name: 'mobil-scraper',
+    description: 'Node.js scraper that collects vehicle brands, models and specifications and exports them as JSON.',
+    href: 'https://github.com/sakeeo/mobil-scraper',
+  },
+  {
+    name: 'Financial Dashboard',
+    description: 'Financial dashboard web app for calculating and reviewing pricing and costs.',
+    href: 'https://github.com/sakeeo/booking-calculator',
+    demo: 'https://booking-calculator.vercel.app',
+  },
+  {
+    name: 'ai-mastery-hub',
+    description: 'Skill for building web pages that do not read as machine-generated.',
+    href: 'https://github.com/sakeeo/ai-mastery-hub',
+  },
+];
+
+// Live websites from client and employer work. Descriptions are the site's own industry, not a claim of scope.
+export const websites = [
+  { name: 'Codexa Digital', href: 'https://www.codexadigital.id/', description: 'Data, AI & business systems consulting — Indonesia' },
+  { name: 'NakedPress Australia', href: 'https://nakedpress.com.au/', description: 'Aromatherapy & essential oils e-commerce — Australia' },
+  { name: 'Mitrais', href: 'https://www.mitrais.com/', description: 'Software development & IT services company' },
+  { name: 'Bali Pro Solusi', href: 'https://baliprosolusi.com/', description: 'Business setup, accounting & immigration services — Bali' },
+  { name: 'DADA by mannaQueen', href: 'https://dada.co.id/', description: 'Brand website — Indonesia' },
+];
+
+export const experience = [
+  {
+    role: 'Technical Webmaster',
+    company: 'PT. Mous Media Bali',
+    period: 'Jan 2025 – Nov 2026',
+    points: [
+      'Managed, monitored and optimized the core architecture of multiple client websites in a collaborative team.',
+      'Implemented technical SEO focused on Core Web Vitals, page speed and clean site architecture.',
+    ],
+  },
+  {
+    role: 'Cyber Security Trainer',
+    company: 'Satinduk BAIS TNI',
+    period: 'Apr 2025 – Jun 2025',
+    points: [
+      'Trained 60 participants from multiple TNI units in web security fundamentals, with hands-on vulnerability-assessment labs.',
+      'Achieved a 93% pass rate for the Junior Pentester certification.',
+    ],
+  },
+  {
+    role: 'Full-Stack Software Engineer',
+    company: 'PT. Kreasi Ratu Manna',
+    period: 'Sep 2022 – Oct 2024',
+    points: [
+      'Designed, built and maintained enterprise Laravel applications supporting multi-department operations.',
+      'Improved maintainability and database query performance, reducing latency and technical debt.',
+    ],
+  },
+  {
+    role: 'Full-Stack Software Engineer',
+    company: 'MannaQueen',
+    period: 'Dec 2016 – Sep 2022',
+    points: [
+      'Built internal enterprise applications and client-facing platforms from scratch with CodeIgniter.',
+      'Focused on data processing, operational performance and secure coding practices.',
+    ],
+  },
+  {
+    role: 'Trainer – System Analyst',
+    company: 'CRDC Makassar',
+    period: '2015',
+    points: [
+      'Taught systems analysis and the information-system development life cycle.',
+      'Led system analysis and architecture design of an electronic medical records (EMR) system.',
+    ],
+  },
+  {
+    role: 'Freelance Web Developer',
+    company: 'Self-employed',
+    period: '2013 – 2016',
+    points: ['Built custom web applications and secure company websites with Laravel and CodeIgniter.'],
+  },
+];
+
+export const skills = [
+  { group: 'Languages', items: ['PHP', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'HTML', 'CSS'] },
+  { group: 'Backend', items: ['Laravel', 'CodeIgniter', 'Node.js', 'FastAPI', 'REST APIs'] },
+  { group: 'Frontend', items: ['React', 'Next.js', 'Astro', 'Electron'] },
+  { group: 'AI / LLM', items: ['LLM integration', 'RAG', 'Hybrid retrieval', 'Text-to-SQL', 'AI agents', 'Chatbots', 'LiteLLM'] },
+  { group: 'Data & DevOps', items: ['MySQL', 'PostgreSQL', 'SQLite', 'Redis', 'Prisma', 'Docker', 'GitHub Actions'] },
+  { group: 'CMS & SEO', items: ['WordPress', 'Shopify', 'Technical SEO', 'Core Web Vitals', 'Search Console'] },
+  { group: 'Security', items: ['Web app security', 'Vulnerability assessment', 'Secure coding', 'Pentest training'] },
+];
+
+export const education = [
+  { degree: 'Bachelor of Information Systems (S1), Cum Laude', school: 'STMIK Profesional Makassar', period: '2015 – 2018' },
+  { degree: 'Associate Degree in Informatics Management (D3)', school: 'STMIK Profesional Makassar', period: '2012 – 2015' },
+];

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sakeeo.github.io/Portofolio/sitemap-index.xml

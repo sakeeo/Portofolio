@@ -1,0 +1,31 @@
+{
+  "name": "portofolio",
+  "version": "1.0.0",
+  "description": "Portfolio of Muhammad Salim — Full-Stack Software Engineer & AI Engineer",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check-links.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sakeeo/Portofolio.git"
+  },
+  "keywords": [],
+  "author": "Muhammad Salim",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/sakeeo/Portofolio/issues"
+  },
+  "homepage": "https://sakeeo.github.io/Portofolio/",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^5.18.2"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.20.8"
+  }
+}
