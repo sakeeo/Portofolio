@@ -102,7 +102,7 @@ export const featuredProjects: Project[] = [
     repo: 'https://github.com/sakeeo/AutoBot',
   },
   {
-    name: 'Kerabat CRM',
+    name: 'AI Powered CRM',
     kind: 'Multi-tenant SaaS',
     problem:
       'Sales teams lose leads across spreadsheets and chat apps, with no single view of the customer.',
@@ -115,7 +115,7 @@ export const featuredProjects: Project[] = [
     ],
     stack: ['TypeScript', 'Next.js', 'PostgreSQL', 'Prisma', 'Redis', 'Docker'],
     image: 'kerabat-crm.webp',
-    imageAlt: 'Kerabat CRM deals pipeline in Kanban view with demo data',
+    imageAlt: 'AI Powered CRM deals pipeline in Kanban view with demo data',
     repo: 'https://github.com/sakeeo/AI-Powered-CRM',
   },
   {
