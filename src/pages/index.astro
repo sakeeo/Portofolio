@@ -73,7 +73,7 @@ const img = (file: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/im
     <section id="about" class="about">
       <div class="wrap">
         <p class="eyebrow">About</p>
-        <h2>Engineer for the whole stack — from database to search ranking</h2>
+        <h2>Engineer for the whole stack, from database to search ranking</h2>
         {profile.summary.map((p) => <p>{p}</p>)}
       </div>
     </section>
@@ -89,8 +89,8 @@ const img = (file: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/im
               <img class="shot" src={img(p.image)} alt={p.imageAlt} width="1200" height="750" loading="lazy" decoding="async" />
               <span class="kind">{p.kind}</span>
               <h3>{p.name}</h3>
-              <p><span class="label">Problem — </span>{p.problem}</p>
-              <p><span class="label">Solution — </span>{p.solution}</p>
+              <p><span class="label">Problem: </span>{p.problem}</p>
+              <p><span class="label">Solution: </span>{p.solution}</p>
               <ul>{p.highlights.map((h) => <li>{h}</li>)}</ul>
               <ul class="tags" aria-label="Tech stack">{p.stack.map((t) => <li>{t}</li>)}</ul>
               <div class="links">
@@ -142,7 +142,7 @@ const img = (file: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/im
         <h3 class="sub">Education</h3>
         <ul class="edu">
           {education.map((ed) => (
-            <li><strong>{ed.degree}</strong> — {ed.school} <span>· {ed.period}</span></li>
+            <li><strong>{ed.degree}</strong>, {ed.school} <span>· {ed.period}</span></li>
           ))}
         </ul>
       </div>
@@ -168,7 +168,7 @@ const img = (file: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/im
       <div class="wrap">
         <p class="eyebrow">Contact</p>
         <h2>Let’s build something reliable</h2>
-        <p class="lead">Available for full-time roles and freelance projects — web apps, AI automation, technical SEO and security reviews.</p>
+        <p class="lead">Available for full-time roles and freelance projects: web apps, AI automation, technical SEO and security reviews.</p>
         <div class="btns">
           <a class="btn primary" href={`mailto:${profile.email}`}>{profile.email}</a>
           <a class="btn" href={profile.links.linkedin} {...ext}>LinkedIn</a>

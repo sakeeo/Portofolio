@@ -6,7 +6,7 @@ export const profile = {
   name: 'Muhammad Salim',
   title: 'Full-Stack Software Engineer & AI Engineer',
   tagline:
-    '10+ years building enterprise web applications. Now focused on self-hosted, privacy-first AI systems — plus technical SEO and web security.',
+    '10+ years building enterprise web applications. Now focused on self-hosted, privacy-first AI systems, plus technical SEO and web security.',
   location: 'Bali, Indonesia',
   availability: 'Open to Remote, Hybrid & On-site',
   email: 'ig.muhammadlim@gmail.com',
@@ -16,7 +16,7 @@ export const profile = {
   },
   summary: [
     'Full-Stack Software Engineer with 10+ years of experience building enterprise web applications with PHP (Laravel, CodeIgniter), Python, Node.js/TypeScript, React and Next.js.',
-    'I build production-minded AI systems — LLM integration, RAG with citations, guarded text-to-SQL and WhatsApp chatbots — with self-hosted and privacy-first designs.',
+    'I build production-minded AI systems (LLM integration, RAG with citations, guarded text-to-SQL and WhatsApp chatbots) with self-hosted and privacy-first designs.',
     'I also bring technical SEO (Core Web Vitals, site architecture) and web security expertise, including training 60 military personnel to a 93% Junior Pentester certification pass rate.',
   ],
 };
@@ -135,11 +135,11 @@ export const featuredProjects: Project[] = [
 
 // Live websites from client and employer work. Descriptions are the site's own industry, not a claim of scope.
 export const websites = [
-  { name: 'Codexa Digital', href: 'https://www.codexadigital.id/', image: 'codexa.webp', description: 'Data, AI & business systems consulting — Indonesia' },
-  { name: 'NakedPress Australia', href: 'https://nakedpress.com.au/', image: 'nakedpress.webp', description: 'Aromatherapy & essential oils e-commerce — Australia' },
+  { name: 'Codexa Digital', href: 'https://www.codexadigital.id/', image: 'codexa.webp', description: 'Data, AI & business systems consulting, Indonesia' },
+  { name: 'NakedPress Australia', href: 'https://nakedpress.com.au/', image: 'nakedpress.webp', description: 'Aromatherapy & essential oils e-commerce, Australia' },
   { name: 'Mitrais', href: 'https://www.mitrais.com/', image: 'mitrais.webp', description: 'Software development & IT services company' },
-  { name: 'Bali Pro Solusi', href: 'https://baliprosolusi.com/', image: 'baliprosolusi.webp', description: 'Business setup, accounting & immigration services — Bali' },
-  { name: 'DADA by mannaQueen', href: 'https://dada.co.id/', image: 'dada.webp', description: 'Brand website — Indonesia' },
+  { name: 'Bali Pro Solusi', href: 'https://baliprosolusi.com/', image: 'baliprosolusi.webp', description: 'Business setup, accounting & immigration services, Bali' },
+  { name: 'DADA by mannaQueen', href: 'https://dada.co.id/', image: 'dada.webp', description: 'Brand website, Indonesia' },
 ];
 
 export const experience = [

@@ -3,6 +3,7 @@
 //  - every #anchor points to an id on the page
 //  - required SEO tags are present
 //  - no phone number leaks into the public site
+//  - no em dash (U+2014) in the published text
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -19,7 +20,7 @@ const htmlFiles = [];
   }
 })(DIST);
 
-if (htmlFiles.length === 0) errors.push('no HTML files in dist/ — run the build first');
+if (htmlFiles.length === 0) errors.push('no HTML files in dist/; run the build first');
 
 for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
@@ -45,6 +46,7 @@ for (const file of htmlFiles) {
     if (!html.includes(tag)) errors.push(`${file}: missing ${tag}`);
   }
 
+  if (html.includes('\u2014')) errors.push(`${file}: contains an em dash (U+2014); use a comma, colon or parentheses`);
   if (/(\+62|\b08)[\d\s-]{8,}/.test(html.replace(/<[^>]+>/g, ' '))) errors.push(`${file}: looks like a phone number is published`);
 }
 
@@ -52,4 +54,4 @@ if (errors.length) {
   console.error(`✗ ${errors.length} problem(s):\n` + errors.map((e) => `  - ${e}`).join('\n'));
   process.exit(1);
 }
-console.log(`✓ ${htmlFiles.length} page(s) checked: internal links, anchors, SEO tags, no phone number`);
+console.log(`✓ ${htmlFiles.length} page(s) checked: internal links, anchors, SEO tags, no phone number, no em dash`);

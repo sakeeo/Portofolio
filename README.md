@@ -1,4 +1,4 @@
-# Portfolio — Muhammad Salim
+# Portfolio: Muhammad Salim
 
 Personal portfolio site: **https://sakeeo.github.io/Portofolio/**
 
@@ -6,9 +6,9 @@ Static site built with [Astro](https://astro.build) (no client-side JavaScript),
 
 ## Edit content
 
-All text lives in [`src/data/profile.ts`](src/data/profile.ts): profile, stats, featured projects, other projects, client websites, experience, skills and education. Layout is in `src/pages/index.astro`, styles in `src/styles/global.css`.
+All text lives in [`src/data/profile.ts`](src/data/profile.ts): profile, stats, featured projects, client websites, experience, skills and education. Layout is in `src/pages/index.astro`, styles in `src/styles/global.css`.
 
-Do not add a phone number — the site is public. `npm run check` fails the build if one appears.
+Do not add a phone number: the site is public. Do not use the em dash character (U+2014) in any text. `npm run check` fails the build if either appears.
 
 ## Run locally
 
