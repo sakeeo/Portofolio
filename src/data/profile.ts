@@ -7,6 +7,11 @@ export const profile = {
   title: 'Full-Stack Software Engineer & AI Engineer',
   tagline:
     '10+ years building enterprise web applications. Now focused on self-hosted, privacy-first AI systems, plus technical SEO and web security.',
+  headline: 'Full-Stack & AI Engineer building secure, self-hosted systems.',
+  intro:
+    '10+ years shipping enterprise web apps. Now focused on privacy-first AI, with technical SEO and web security baked in.',
+  statement:
+    'I design and ship full-stack systems end to end, from Postgres schemas to Core Web Vitals. Lately I build AI tools that keep data on your own servers.',
   location: 'Bali, Indonesia',
   availability: 'Open to Remote, Hybrid & On-site',
   email: 'ig.muhammadlim@gmail.com',
@@ -22,10 +27,10 @@ export const profile = {
 };
 
 export const stats = [
-  { value: '10+', label: 'years building web applications' },
-  { value: '60', label: 'security trainees at BAIS TNI' },
-  { value: '93%', label: 'Junior Pentester pass rate' },
-  { value: '23', label: 'security rules shipped in VibeGuard' },
+  { value: '10+', label: 'years shipping' },
+  { value: '60', label: 'security trainees' },
+  { value: '93%', label: 'pentester pass rate' },
+  { value: '23', label: 'VibeGuard rules' },
 ];
 
 export type Project = {

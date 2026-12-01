@@ -12,90 +12,93 @@ import {
 
 const year = new Date().getFullYear();
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
-const img = (file: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/projects/${file}`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const img = (file: string) => `${base}/images/projects/${file}`;
+const [firstName, ...rest] = profile.name.split(' ');
+const lastName = rest.join(' ');
+const slug = profile.name.toLowerCase().replace(/\s+/g, '-');
+const nav = [
+  ['About', '#about'],
+  ['Projects', '#projects'],
+  ['Websites', '#websites'],
+  ['Experience', '#experience'],
+  ['Skills', '#skills'],
+];
+const pad = (n: number) => String(n).padStart(2, '0');
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 ---
 <Base>
   <nav class="nav" aria-label="Primary">
     <div class="wrap">
-      <a class="brand" href="#top">{profile.name}</a>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#websites">Websites</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
+      <a class="brand" href="#top">~/{slug}</a>
+      <ul class="nav-links">
+        {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+        <li><a class="hot" href="#contact">Contact</a></li>
       </ul>
+      <details class="nav-menu">
+        <summary>Menu <span aria-hidden="true">≡</span></summary>
+        <ul>
+          {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+          <li><a class="hot" href="#contact">Contact</a></li>
+        </ul>
+      </details>
     </div>
   </nav>
 
   <main id="main">
     <header class="hero" id="top">
-      <div class="wrap">
-        <div class="hero-grid">
-        <figure class="portrait">
-          <img src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/profile.webp`} alt={`${profile.name} working on a laptop`} width="480" height="600" fetchpriority="high" decoding="async" />
-        </figure>
+      <div class="wrap hero-grid">
         <div class="hero-text">
-        <p class="eyebrow">Portfolio</p>
-        <h1>{profile.name}</h1>
-        <p class="title">{profile.title}</p>
-        <p class="tagline">{profile.tagline}</p>
-        <div class="meta">
-          <span><span class="dot" aria-hidden="true"></span>{profile.availability}</span>
-          <span>📍 {profile.location}</span>
+          <p class="label">✦ Full-Stack &amp; AI Engineer · {profile.availability}</p>
+          <h1 class="display"><span>{firstName}</span> <span class="hl">{lastName}</span></h1>
+          <p class="headline">{profile.headline}</p>
+          <p class="intro">{profile.intro}</p>
+          <div class="btns">
+            <a class="btn primary" href={`mailto:${profile.email}`}>Email me</a>
+            <a class="btn" href={profile.links.github} {...ext}>GitHub ↗</a>
+            <a class="btn" href={profile.links.linkedin} {...ext}>LinkedIn ↗</a>
+          </div>
+          <dl class="stats">
+            {stats.map((s) => (
+              <div class="stat"><dt>{s.label}</dt><dd>{s.value}</dd></div>
+            ))}
+          </dl>
         </div>
-        <div class="btns">
-          <a class="btn primary" href={`mailto:${profile.email}`}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            Email me
-          </a>
-          <a class="btn" href={profile.links.linkedin} {...ext}>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
-            LinkedIn
-          </a>
-          <a class="btn" href={profile.links.github} {...ext}>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.57v-2.02c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>
-            GitHub
-          </a>
-        </div>
-        </div>
-        </div>
-
-        <div class="stats">
-          {stats.map((s) => (
-            <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>
-          ))}
-        </div>
+        <figure class="portrait">
+          <span class="sun" aria-hidden="true"></span>
+          <svg class="spark" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 0 C43 30 50 37 80 40 C50 43 43 50 40 80 C37 50 30 43 0 40 C30 37 37 30 40 0Z" /></svg>
+          <img src={`${base}/images/profile.webp`} alt={`${profile.name} working on a laptop`} width="480" height="600" fetchpriority="high" decoding="async" />
+        </figure>
       </div>
     </header>
 
     <section id="about" class="about">
       <div class="wrap">
-        <p class="eyebrow">About</p>
-        <h2>Engineer for the whole stack, from database to search ranking</h2>
-        {profile.summary.map((p) => <p>{p}</p>)}
+        <p class="label">// About</p>
+        <p class="statement">{profile.statement}</p>
+        <div class="summary">
+          {profile.summary.map((p) => <p>{p}</p>)}
+        </div>
       </div>
     </section>
 
-    <section id="projects">
+    <section id="projects" class="dark">
       <div class="wrap">
-        <p class="eyebrow">Selected work</p>
-        <h2>Featured projects</h2>
-        <p class="lead">Each project starts from a real problem. All source code is public on GitHub.</p>
+        <p class="label">// Featured projects</p>
+        <h2 class="h2">Selected work</h2>
         <div class="grid">
-          {featuredProjects.map((p) => (
+          {featuredProjects.map((p, i) => (
             <article class="card">
               <img class="shot" src={img(p.image)} alt={p.imageAlt} width="1200" height="750" loading="lazy" decoding="async" />
-              <span class="kind">{p.kind}</span>
+              <p class="label">{pad(i + 1)} / {p.kind}</p>
               <h3>{p.name}</h3>
-              <p><span class="label">Problem: </span>{p.problem}</p>
-              <p><span class="label">Solution: </span>{p.solution}</p>
-              <ul>{p.highlights.map((h) => <li>{h}</li>)}</ul>
+              <p><strong>Problem:</strong> {p.problem}</p>
+              <p><strong>Solution:</strong> {p.solution}</p>
+              <ul class="points">{p.highlights.map((h) => <li>{h}</li>)}</ul>
               <ul class="tags" aria-label="Tech stack">{p.stack.map((t) => <li>{t}</li>)}</ul>
               <div class="links">
-                {p.demo && <a href={p.demo} {...ext}>Live demo ↗</a>}
                 {p.repo && <a href={p.repo} {...ext}>Source ↗</a>}
+                {p.demo && <a href={p.demo} {...ext}>Live demo ↗</a>}
                 {p.extra && <a href={p.extra.href} {...ext}>{p.extra.label} ↗</a>}
               </div>
             </article>
@@ -106,17 +109,16 @@ const img = (file: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/im
 
     <section id="websites">
       <div class="wrap">
-        <p class="eyebrow">Live websites</p>
-        <h2>Client &amp; company websites</h2>
-        <p class="lead">Production websites I have worked on, across consulting, e-commerce, IT services and business services.</p>
-        <ul class="list">
+        <p class="label">// Client &amp; company websites</p>
+        <h2 class="h2">Live websites</h2>
+        <ul class="sites">
           {websites.map((w) => (
             <li>
-              <a href={w.href} {...ext}>
+              <a class="site" href={w.href} {...ext}>
                 <img class="shot" src={img(w.image)} alt={`${w.name} website homepage`} width="1200" height="750" loading="lazy" decoding="async" />
                 <strong>{w.name}</strong>
-                <span>{w.description}</span><br />
-                <small>{new URL(w.href).hostname.replace(/^www\./, '')} ↗</small>
+                <span>{w.description}</span>
+                <span class="mono">{host(w.href)} ↗</span>
               </a>
             </li>
           ))}
@@ -126,38 +128,40 @@ const img = (file: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/im
 
     <section id="experience">
       <div class="wrap">
-        <p class="eyebrow">Career</p>
-        <h2>Experience</h2>
-        <p class="lead">From freelance web development to enterprise systems, security training and technical SEO.</p>
-        <ol class="timeline">
+        <p class="label">// Experience</p>
+        <h2 class="h2">Career</h2>
+        <ol class="rows">
           {experience.map((e) => (
-            <li>
-              <h3>{e.role} <span class="at">· {e.company}</span></h3>
+            <li class="row">
               <span class="when">{e.period}</span>
-              <ul>{e.points.map((pt) => <li>{pt}</li>)}</ul>
+              <div>
+                <h3>{e.role} · {e.company}</h3>
+                <ul>{e.points.map((pt) => <li>{pt}</li>)}</ul>
+              </div>
             </li>
           ))}
         </ol>
 
-        <h3 class="sub">Education</h3>
-        <ul class="edu">
+        <p class="label sub">// Education</p>
+        <ol class="rows">
           {education.map((ed) => (
-            <li><strong>{ed.degree}</strong>, {ed.school} <span>· {ed.period}</span></li>
+            <li class="row">
+              <span class="when">{ed.period}</span>
+              <div><h3>{ed.degree}</h3><p>{ed.school}</p></div>
+            </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
 
     <section id="skills">
       <div class="wrap">
-        <p class="eyebrow">Toolbox</p>
-        <h2>Skills</h2>
-        <p class="lead">Grouped by area. Strongest in Laravel, Python, TypeScript/Next.js and LLM systems.</p>
+        <p class="label">// Skills</p>
         <div class="skills">
           {skills.map((g) => (
-            <div class="card">
-              <h3>{g.group}</h3>
-              <ul class="tags">{g.items.map((i) => <li>{i}</li>)}</ul>
+            <div class="skill">
+              <p class="label">{g.group}</p>
+              <p>{g.items.join(' · ')}</p>
             </div>
           ))}
         </div>
@@ -166,19 +170,20 @@ const img = (file: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/im
 
     <section id="contact" class="contact">
       <div class="wrap">
-        <p class="eyebrow">Contact</p>
-        <h2>Let’s build something reliable</h2>
-        <p class="lead">Available for full-time roles and freelance projects: web apps, AI automation, technical SEO and security reviews.</p>
+        <p class="label">// Contact</p>
+        <h2 class="h2">Let's build something secure.</h2>
+        <p class="intro">Open to full-time roles and freelance projects: web apps, AI automation, technical SEO and security reviews.</p>
         <div class="btns">
-          <a class="btn primary" href={`mailto:${profile.email}`}>{profile.email}</a>
-          <a class="btn" href={profile.links.linkedin} {...ext}>LinkedIn</a>
-          <a class="btn" href={profile.links.github} {...ext}>GitHub</a>
+          <a class="btn dark-btn" href={`mailto:${profile.email}`}>Email me</a>
+          <a class="btn" href={profile.links.github} {...ext}>GitHub ↗</a>
+          <a class="btn" href={profile.links.linkedin} {...ext}>LinkedIn ↗</a>
         </div>
+        <p class="mono email">{profile.email}</p>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">© {year} {profile.name} · Built with Astro, hosted on GitHub Pages</div>
+    <div class="wrap">© {year} {profile.name} · Built with Astro · No trackers</div>
   </footer>
 </Base>
