@@ -136,6 +136,23 @@ export const featuredProjects: Project[] = [
     repo: 'https://github.com/sakeeo/api-seo-on-page',
     extra: { label: 'More repos', href: 'https://github.com/sakeeo?tab=repositories&q=seo' },
   },
+  {
+    name: 'Theocosma',
+    kind: 'Custom editorial CMS',
+    problem:
+      'Company websites often rely on bloated plugin stacks or rigid templates that slow pages down and weaken SEO and security.',
+    solution:
+      'A self-contained Laravel 13 company profile and editorial CMS with zero Filament, built-in technical SEO and strict query hygiene.',
+    highlights: [
+      '11-section drag-and-drop page builder (SortableJS), Tiptap blog editor with HTMLPurifier sanitization, and WebP/SVG media vault',
+      'Technical SEO baked in: JSON-LD structured data, dynamic sitemap/robots.txt, cached 301/302 redirects and batch-hydrated media (zero N+1)',
+      'RBAC with 3 roles and 21 permissions, honeypot & rate-limited contact inbox, HTTP security headers, Pest tests and PHPStan',
+    ],
+    stack: ['PHP', 'Laravel 13', 'Tailwind CSS', 'Alpine.js', 'Pest'],
+    image: 'theocosma.webp',
+    imageAlt: 'Theocosma custom Laravel CMS two-column section-based page builder interface',
+    repo: 'https://github.com/sakeeo/Theocosma',
+  },
 ];
 
 // Live websites from client and employer work. Descriptions are the site's own industry, not a claim of scope.
