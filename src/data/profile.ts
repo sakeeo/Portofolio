@@ -150,7 +150,7 @@ export const featuredProjects: Project[] = [
     ],
     stack: ['PHP', 'Laravel 13', 'Tailwind CSS', 'Alpine.js', 'Pest'],
     image: 'theocosma.webp',
-    imageAlt: 'Theocosma custom Laravel CMS two-column section-based page builder interface',
+    imageAlt: 'Theocosma hero banner showing logo, Laravel 13 custom editorial CMS tagline, and tech stack badges',
     repo: 'https://github.com/sakeeo/Theocosma',
   },
 ];
