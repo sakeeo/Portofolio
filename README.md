@@ -2,7 +2,7 @@
 
 Personal portfolio site: **https://sakeeo.github.io/Portofolio/**
 
-Static site built with [Astro](https://astro.build) (no client-side JavaScript), deployed to GitHub Pages by GitHub Actions on every push to `master`.
+Static site built with [Astro](https://astro.build) (no client-side JavaScript), deployed to GitHub Pages by GitHub Actions on every push to `main`.
 
 ## Edit content
 
