@@ -112,7 +112,7 @@ section { padding: 112px 0; }
 .points { margin: 0; padding-left: 20px; font-size: 15px; line-height: 24px; color: var(--muted); }
 .points li { margin: 2px 0; }
 .links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: auto; padding-top: 4px; font-size: 14px; }
-.shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 2px solid var(--navy); border-radius: 8px; background: var(--raised); }
+.shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 2px solid var(--navy); border-radius: 8px; background: var(--surface); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .tags li { font-family: var(--mono); font-size: 13px; line-height: 20px; padding: 3px 10px; color: var(--accent-2); background: var(--raised); border: 2px solid var(--navy); border-radius: 999px; }

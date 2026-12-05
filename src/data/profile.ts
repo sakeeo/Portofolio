@@ -62,7 +62,7 @@ export const featuredProjects: Project[] = [
     ],
     stack: ['Python', 'FastAPI', 'Next.js', 'PostgreSQL'],
     image: 'nawa-ai.webp',
-    imageAlt: 'NAWA.AI assistant answering a question about company SOPs with numbered source citations',
+    imageAlt: 'NAWA.AI logo: a layered diamond mark and the tagline Self-hosted enterprise intelligence',
     repo: 'https://github.com/sakeeo/nawa.ai',
   },
   {
@@ -115,7 +115,7 @@ export const featuredProjects: Project[] = [
     ],
     stack: ['TypeScript', 'Next.js', 'PostgreSQL', 'Prisma', 'Redis', 'Docker'],
     image: 'kerabat-crm.webp',
-    imageAlt: 'AI Powered CRM deals pipeline in Kanban view with demo data',
+    imageAlt: 'Kerabat CRM logo: a green diamond mark and the tagline Multi-tenant CRM, SaaS-ready',
     repo: 'https://github.com/sakeeo/AI-Powered-CRM',
   },
   {
