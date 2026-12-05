@@ -79,7 +79,7 @@ export const featuredProjects: Project[] = [
     ],
     stack: ['TypeScript', 'Next.js', 'SQLite'],
     image: 'vibeguard.webp',
-    imageAlt: 'VibeGuard landing page with an example report graded D and critical findings',
+    imageAlt: 'VibeGuard logo: a blue-violet diamond mark and the tagline Local-first security scanner',
     repo: 'https://github.com/sakeeo/vibeguard',
     demo: 'https://sakeeo.github.io/vibeguard/',
     extra: { label: 'npm', href: 'https://www.npmjs.com/package/@muhammadlim/vibeguard' },
@@ -98,7 +98,7 @@ export const featuredProjects: Project[] = [
     ],
     stack: ['TypeScript', 'SQLite FTS5', 'Claude / OpenAI-compatible APIs'],
     image: 'autobot.webp',
-    imageAlt: 'AutoBot admin dashboard for the WhatsApp assistant',
+    imageAlt: 'AutoBot logo: a chat bubble with a spark, and the tagline Balas WA Otomatis pakai AI',
     repo: 'https://github.com/sakeeo/AutoBot',
   },
   {
